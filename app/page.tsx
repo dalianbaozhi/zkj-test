@@ -28,7 +28,7 @@ export default function Home() {
     <div className="flex items-center justify-center min-h-screen bg-gray-50">
       <div className="w-full max-w-sm bg-white rounded-3xl shadow-lg p-8 text-center">
         <div className="flex justify-center mb-6">
-          <Headphones className="w-16 h-16 text-blue-600" />
+          <Headphones className="w-16 h-16 text-black" />
         </div>
 
         <h1 className="text-2xl font-bold mb-8 text-gray-900">
