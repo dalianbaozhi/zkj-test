@@ -1,4 +1,4 @@
-import { redis } from "@/lib/redis";
+import { sql } from "@vercel/postgres";
 import { NextResponse } from "next/server";
 
 export async function POST(request: Request) {
@@ -8,8 +8,8 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: "请输入名字" }, { status: 400 });
   }
 
-  const id = Date.now().toString();
-  await redis.hset(`user:${id}`, { name: name.trim(), createdAt: new Date().toISOString() });
+  await sql`CREATE TABLE IF NOT EXISTS users (id SERIAL PRIMARY KEY, name TEXT NOT NULL, created_at TIMESTAMP DEFAULT NOW())`;
+  await sql`INSERT INTO users (name) VALUES (${name.trim()})`;
 
   return NextResponse.json({ success: true });
 }
